@@ -16,4 +16,6 @@ export default {
   stripe_product_price_id: process.env.STRIPE_PRODUCT_ID!,
   app_url: process.env.APP_URL,
   stripe_webhook_secret: process.env.STRIPE_WEBHOOK_SECRET!,
+  gemeni_api_key: process.env.GEMENI_API_KEY!,
+  gemeni_model: process.env.GEMENI_MODEL!,
 };
