@@ -11,6 +11,7 @@ import { adminRoutes } from "./modules/admin/admin.route";
 import { providerRoutes } from "./modules/provider/provider.route";
 import { paymentRoutes } from "./modules/payment/payment.route";
 import { paymentController } from "./modules/payment/payment.controller";
+import { chatRoute } from "./modules/chat/chat.route";
 
 app.use(
   cors({
@@ -41,6 +42,7 @@ app.use("/api/rentals", rentalRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/provider", providerRoutes);
-app.use("/api/payments", paymentRoutes)
+app.use("/api/payments", paymentRoutes);
+app.use("/api/chats", chatRoute)
 
 export default app;
