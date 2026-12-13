@@ -12,6 +12,22 @@ const chat = async () => {
   return interactions.output_text;
 };
 
+const stream = async () => {
+  const ai = new GoogleGenAI({ apiKey: config.gemeni_api_key });
+
+  const stream = await ai.interactions.create({
+    model: config.gemeni_model,
+    input: "Explain how AI works in a few words",
+    stream: true,
+  });
+
+  for await (const event of stream) {
+    console.log(event);
+  }
+
+  return stream;
+};
 export const chatService = {
   chat,
+  stream,
 };

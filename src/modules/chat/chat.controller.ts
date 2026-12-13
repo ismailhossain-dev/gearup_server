@@ -13,6 +13,19 @@ const chat = catchAsync(async(req:Request, res:Response, next:NextFunction)=> {
     })
 })
 
+const stream = catchAsync(async(req:Request, res:Response, next:NextFunction)=> {
+    res.setHeader("Content-type", "text/plain")
+    const result = await chatService.stream(); 
+    sendResponse(res, {
+        success: true,
+        statusCode:httpStatus.OK,
+        message: "streaming completed!",
+        data: result
+    })
+    res.end()
+})
+
 export const chatController = {
-    chat
+    chat,
+    stream
 }
